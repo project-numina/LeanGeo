@@ -78,4 +78,52 @@ theorem varignon_midsegments_parallel_to_diagonals
 
   exact ⟨hEF_AC, hGH_AC, hFG_BD, hHE_BD⟩
 
+/--
+Opposite sides of the midpoint quadrilateral have equal lengths.
+
+Each of the four sides is a midsegment in one of the four triangles
+formed by the diagonals.  The existing triangle midsegment length theorem
+therefore identifies EF and GH as half of AC, and FG and HE as half of BD.
+-/
+theorem varignon_opposite_midsegments_equal_length
+    (A B C D E F G H : Point)
+    (AB BC CD DA AC BD : Line)
+    (hBAC : formTriangle B A C AB AC BC)
+    (hDCA : formTriangle D C A CD AC DA)
+    (hCBD : formTriangle C B D BC BD CD)
+    (hADB : formTriangle A D B DA BD AB)
+    (hAEB : MidPoint A E B)
+    (hBFC : MidPoint B F C)
+    (hCGD : MidPoint C G D)
+    (hDHA : MidPoint D H A) :
+    |(E─F)| = |(G─H)| ∧ |(F─G)| = |(H─E)| := by
+  have hBEA : MidPoint B E A := midpoint_symm A E B hAEB
+  have hCFB : MidPoint C F B := midpoint_symm B F C hBFC
+  have hDGC : MidPoint D G C := midpoint_symm C G D hCGD
+  have hAHD : MidPoint A H D := midpoint_symm D H A hDHA
+
+  have hTriBAC : Triangle B A C := by euclid_finish
+  have hTriDCA : Triangle D C A := by euclid_finish
+  have hTriCBD : Triangle C B D := by euclid_finish
+  have hTriADB : Triangle A D B := by euclid_finish
+
+  have hEF : |(A─C)| = |(E─F)| * 2 :=
+    triangleMidsegment_half_len B A C E F
+      ⟨hTriBAC, hBEA, hBFC⟩
+  have hGH : |(C─A)| = |(G─H)| * 2 :=
+    triangleMidsegment_half_len D C A G H
+      ⟨hTriDCA, hDGC, hDHA⟩
+  have hFG : |(B─D)| = |(F─G)| * 2 :=
+    triangleMidsegment_half_len C B D F G
+      ⟨hTriCBD, hCFB, hCGD⟩
+  have hHE : |(D─B)| = |(H─E)| * 2 :=
+    triangleMidsegment_half_len A D B H E
+      ⟨hTriADB, hAHD, hAEB⟩
+
+  constructor
+  · have hAC : |(A─C)| = |(C─A)| := by euclid_finish
+    euclid_finish
+  · have hBD : |(B─D)| = |(D─B)| := by euclid_finish
+    euclid_finish
+
 end LeanGeo
